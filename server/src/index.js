@@ -253,3 +253,13 @@ const PORT = process.env.PORT || 4000;
 server.listen(PORT, () => {
   console.log(`🚀 Cosmos Server running on port ${PORT}`);
 });
+// Keep server awake on Render free tier
+const SELF_URL = process.env.RENDER_EXTERNAL_URL;
+if (SELF_URL) {
+  setInterval(async () => {
+    try {
+      await fetch(`${SELF_URL}/health`);
+      console.log('🏓 Keep-alive ping');
+    } catch (e) {}
+  }, 14 * 60 * 1000);
+}
