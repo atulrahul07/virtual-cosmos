@@ -1,0 +1,52 @@
+version: '3.9'
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: cosmos_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - cosmos_net
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: cosmos_server
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MONGO_URI=mongodb://mongo:27017/virtual-cosmos
+      - CLIENT_ORIGIN=http://localhost:5173
+    depends_on:
+      - mongo
+    networks:
+      - cosmos_net
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: cosmos_client
+    restart: unless-stopped
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_SERVER_URL=http://localhost:4000
+    depends_on:
+      - server
+    networks:
+      - cosmos_net
+
+volumes:
+  mongo_data:
+
+networks:
+  cosmos_net:
+    driver: bridge
