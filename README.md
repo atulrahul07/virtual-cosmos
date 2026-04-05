@@ -2,7 +2,8 @@
 
 A real-time 2D proximity-based social space. Move around, get close to other users, and chat automatically connects. Move away — it disconnects.
 
-Live link:- https://virtual-cosmos-client.onrender.com/
+Live link:- https://virtual-cosmos-client.onrender.com
+
 ![Tech Stack](https://img.shields.io/badge/React-18-61dafb?style=flat-square&logo=react)
 ![PixiJS](https://img.shields.io/badge/PixiJS-7-e91e8c?style=flat-square)
 ![Socket.IO](https://img.shields.io/badge/Socket.IO-4-black?style=flat-square&logo=socket.io)
